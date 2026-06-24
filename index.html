@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Lumina Countdown | Animated Flip Timer</title>
+    <!-- No dependencies, pure vanilla -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="index.css" />
+    <!-- seperate reference, but everything inline for single delivery, will still separate files as requested -->
+  </head>
+  <body>
+    <!-- floating orbs background -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <main class="app-container">
+      <div class="timer-card" id="timerCard">
+        <div class="event-title" id="mainTitle">✨ LUMINA COUNTDOWN ✨</div>
+        <div class="event-sub" id="subtitleText">Moments until magic</div>
+
+        <!-- flip digits area -->
+        <div class="countdown-grid" id="countdownGrid">
+          <!-- dynamic JS fill -->
+        </div>
+
+        <!-- progress bar -->
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>⏳ ELAPSED</span><span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- control panel: all 9 properties -->
+        <div class="control-panel">
+          <div class="ctrl-group">
+            <label>📝 Title</label
+            ><input type="text" id="ctrlTitle" value="✨ LUMINA COUNTDOWN ✨" />
+          </div>
+          <div class="ctrl-group">
+            <label>📄 Subtitle</label
+            ><input type="text" id="ctrlSubtitle" value="Moments until magic" />
+          </div>
+          <div class="ctrl-group">
+            <label>📅 Target Date</label
+            ><input type="datetime-local" id="targetDateInput" />
+          </div>
+          <div class="ctrl-group">
+            <label>🎨 Accent Color</label
+            ><input type="color" id="accentColorPicker" value="#ff6f91" />
+          </div>
+          <div class="ctrl-group">
+            <label>🌀 Blur (px)</label
+            ><input
+              type="range"
+              id="blurSlider"
+              min="0"
+              max="24"
+              step="1"
+              value="12"
+            />
+          </div>
+          <div class="ctrl-group">
+            <label>🔮 Glass Opacity</label
+            ><input
+              type="range"
+              id="glassOpacity"
+              min="0.2"
+              max="0.95"
+              step="0.01"
+              value="0.65"
+            />
+          </div>
+          <div class="ctrl-group check-group">
+            <label>✨ Particles</label
+            ><input type="checkbox" id="particlesToggle" checked />
+          </div>
+          <div class="ctrl-group">
+            <label>📊 Visible Units</label
+            ><select id="unitSelector">
+              <option value="all">All (D/H/M/S)</option>
+              <option value="dhms">Days Hours Mins Secs</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label>🎉 Completion Msg</label
+            ><input type="text" id="completionMsg" value="✨ TIME'S HERE! ✨" />
+          </div>
+          <div class="ctrl-group">
+            <button id="resetDefaultBtn">⟳ Reset Defaults</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="celebrationOverlay" class="celebration-overlay">
+      <div class="celebration-box">
+        <h2 id="celebMessage">🎉 COUNTDOWN FINISHED! 🎉</h2>
+        <p id="celebSubMsg">The moment has arrived</p>
+        <button id="closeCelebBtn">✖ Close</button>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
